@@ -1,6 +1,6 @@
 cask "dorkos-desktop" do
-  version "0.150.0"
-  sha256 "50f109cbb0bda278332b26d4263a567ac1c4d53df8db8fdd0d823b1c1d705d95"
+  version "0.151.0"
+  sha256 "c763a44bed0df77c968382fef08b55652d23b8242a8ac901eb6862c60ce856f0"
 
   url "https://github.com/dork-labs/dorkos/releases/download/v#{version}/DorkOS-#{version}-arm64.dmg",
       verified: "github.com/dork-labs/dorkos/"
