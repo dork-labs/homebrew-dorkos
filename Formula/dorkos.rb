@@ -1,8 +1,8 @@
 class Dorkos < Formula
   desc "OS-layer for AI agents — scheduling, memory, and coordination"
   homepage "https://dorkos.dev"
-  url "https://registry.npmjs.org/dorkos/-/dorkos-0.153.3.tgz"
-  sha256 "bbbf21dcb63778d2f4b437b0e0345bd14142f76baaeaf96a8f88009e29ca26c1"
+  url "https://registry.npmjs.org/dorkos/-/dorkos-0.154.0.tgz"
+  sha256 "baa0c654b0d2a3b3e0392fc9980f2ce6cb9f776aed53bbc4279084f52830f042"
   license "MIT"
 
   depends_on "node@22"
