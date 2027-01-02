@@ -6,24 +6,28 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Also links this checkout as the tap dork-labs/dorkos, so the steps below test this commit by name.
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@9f1ac993836e1b79f3870fb1073857d669a65d74 # main, 2027-01-01
 
       - name: Lint formula
-        run: brew style Formula/dorkos.rb
+        run: brew style dork-labs/dorkos/dorkos
 
       - name: Audit formula
-        run: brew audit --strict Formula/dorkos.rb
+        run: brew audit --strict dork-labs/dorkos/dorkos
 
       - name: Install formula
         run: |
-          brew install --build-from-source Formula/dorkos.rb
+          brew install --build-from-source dork-labs/dorkos/dorkos
 
       - name: Test formula
-        run: brew test Formula/dorkos.rb
+        run: brew test dork-labs/dorkos/dorkos
