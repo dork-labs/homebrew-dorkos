@@ -21,7 +21,9 @@ jobs:
 
       # Each check runs even if an earlier one failed: a style complaint must not hide a broken install.
       - name: Lint formula
-        run: brew style dork-labs/dorkos/dorkos
+        # Skips one rule: it wants std_npm_args, which turns off the install scripts our native dependencies need.
+        # Homebrew does not allow switching a rule off inside a formula.
+        run: brew style --except-cops FormulaAudit/StdNpmArgs dork-labs/dorkos/dorkos
 
       - name: Audit formula
         if: ${{ !cancelled() }}
