@@ -8,7 +8,10 @@ class Dorkos < Formula
   depends_on "node@22"
 
   def install
+    # Native dependencies need their install scripts, which std_npm_args turns off.
+    # rubocop:disable FormulaAudit/StdNpmArgs
     system "npm", "install", "--global", "--prefix", prefix, "dorkos@#{version}"
+    # rubocop:enable FormulaAudit/StdNpmArgs
   end
 
   test do
