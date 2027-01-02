@@ -19,15 +19,19 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@9f1ac993836e1b79f3870fb1073857d669a65d74 # main, 2027-01-01
 
+      # Each check runs even if an earlier one failed: a style complaint must not hide a broken install.
       - name: Lint formula
         run: brew style dork-labs/dorkos/dorkos
 
       - name: Audit formula
+        if: ${{ !cancelled() }}
         run: brew audit --strict dork-labs/dorkos/dorkos
 
       - name: Install formula
+        if: ${{ !cancelled() }}
         run: |
           brew install --build-from-source dork-labs/dorkos/dorkos
 
       - name: Test formula
+        if: ${{ !cancelled() }}
         run: brew test dork-labs/dorkos/dorkos
